@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZucchiPowder | Clean Label Revolution</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
+        
+        /* Corrección de la ruta de imagen de fondo */
+        .hero-gradient {
+            background: linear-gradient(rgba(26, 71, 42, 0.85), rgba(26, 71, 42, 0.7)), url('image_007ca1.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i class="fas fa-leaf text-green-700 text-2xl"></i>
+                    <span class="brand-font text-2xl font-bold text-gray-900 tracking-tight">Zucchi<span class="text-green-700">Powder</span></span>
+                    <span class="ml-2 text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-semibold border border-green-200">CLEAN LABEL</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#origen" class="text-gray-600 hover:text-green-700 font-medium transition">Nuestro Origen</a>
+                    <a href="#proceso" class="text-gray-600 hover:text-green-700 font-medium transition">Cadena de Valor</a>
+                    <a href="#cliente" class="text-gray-600 hover:text-green-700 font-medium transition">Para Ti</a>
+                    <a href="#tienda" class="text-gray-600 hover:text-green-700 font-medium transition">Tienda</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-green-700 transition">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-red-500 rounded-full hidden">0</span>
+                    </button>
+                    <a href="#tienda" class="hidden md:inline-block bg-green-700 hover:bg-green-800 text-white px-5 py-2 rounded-full font-medium transition shadow-lg shadow-green-700/30">Comprar Ahora</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center hero-gradient text-white">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <span class="uppercase tracking-widest text-sm font-semibold mb-4 block text-green-200">De la huerta de Almería a tu despensa</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                100% Calabacín.<br>
+                <span class="text-green-300 italic font-light">0% Aditivos.</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 text-gray-100 font-light max-w-2xl mx-auto">
+                Revolucionamos la alimentación con un solo ingrediente. Sin aditivos, sin conservantes y sin desperdicio. La evolución natural de la verdura fresca.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#tienda" class="bg-white text-green-800 px-8 py-4 rounded-full font-bold text-lg hover:bg-green-50 transition shadow-xl transform hover:-translate-y-1">
+                    Ver Productos
+                </a>
+                <a href="#proceso" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition backdrop-blur-sm">
+                    Descubre el Proceso
+                </a>
+            </div>
+            
+            <div class="mt-12 flex justify-center gap-8 text-sm font-semibold tracking-wider text-green-100 opacity-90">
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle"></i> SIN GLUTEN</div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle"></i> VEGANO</div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle"></i> RAW FOOD</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- The Problem & Solution (Value Chain) -->
+    <section id="origen" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-green-100 rounded-full z-0"></div>
+                    <!-- Corrección: Se asegura la ruta de la imagen -->
+                    <img src="image_007ca1.jpg" onerror="this.src='https://via.placeholder.com/600x400?text=Calabacin+Fresco'" alt="Calabacines Frescos Almería" class="relative z-10 rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                    <div class="absolute bottom-10 -right-6 bg-white p-6 rounded-xl shadow-xl max-w-xs z-20 border-l-4 border-green-600">
+                        <p class="font-bold text-gray-900 text-lg">"Rescatamos lo perfecto"</p>
+                        <p class="text-sm text-gray-600 mt-2">Utilizamos calabacines de 'categoría fea' pero nutricionalmente perfectos que el mercado fresco rechaza.</p>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-green-700 font-bold uppercase tracking-wide text-sm mb-2">Economía Circular</h2>
+                    <h3 class="text-4xl font-bold text-gray-900 mb-6">¿Por qué transportar agua?</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        El calabacín es 95% agua. Al transportarlo fresco, gastamos combustible y generamos CO2 moviendo líquido. 
+                    </p>
+                    <p class="text-lg text-gray-600 mb-8">
+                        En <span class="font-bold text-green-700">ZucchiPowder</span>, deshidratamos en origen (Almería). Eliminamos el agua, conservamos la fibra y los nutrientes, y reducimos el volumen logístico en un 90%.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <i class="fas fa-recycle text-3xl text-green-600 mb-3"></i>
+                            <h4 class="font-bold text-gray-900">Zero Waste</h4>
+                            <p class="text-sm text-gray-600">Revalorizamos la cosecha completa del agricultor.</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg">
+                            <i class="fas fa-truck-loading text-3xl text-green-600 mb-3"></i>
+                            <h4 class="font-bold text-gray-900">Logística Eficiente</h4>
+                            <p class="text-sm text-gray-600">1 camión nuestro equivale a 10 de fresco.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketing: The Ideal Client -->
+    <section id="cliente" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-green-600 rounded-full opacity-20 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-blue-600 rounded-full opacity-20 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Diseñado para tu estilo de vida</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">No es solo comida, es tiempo, salud y conciencia.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-green-500 transition duration-300 group">
+                    <div class="w-16 h-16 bg-green-900/50 rounded-full flex items-center justify-center mb-6 group-hover:bg-green-600 transition">
+                        <i class="fas fa-stopwatch text-2xl text-green-400 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">El Urbanita Práctico</h3>
+                    <p class="text-gray-400 mb-4">Vives rápido. Quieres comer bien pero no tienes 40 minutos para cocinar y pelar verduras.</p>
+                    <ul class="text-sm space-y-2 text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Añade fibra a tu batido en 5s.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Sin pelar, sin lavar, sin cocinar.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Espesa cremas instantáneamente.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gray-800 p-8 rounded-2xl border-2 border-green-600 transform md:-translate-y-4 shadow-2xl shadow-green-900/20 relative">
+                    <div class="absolute top-0 right-0 bg-green-600 text-xs font-bold px-3 py-1 rounded-bl-lg">TU PERFIL</div>
+                    <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-search text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">El Lector de Etiquetas</h3>
+                    <p class="text-gray-400 mb-4">Analizas cada ingrediente. Huyes de los ultraprocesados y los códigos "E".</p>
+                    <ul class="text-sm space-y-2 text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Ingredientes: 100% Calabacín.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Sin gluten. Sin lactosa.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Procesamiento físico, no químico.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-green-500 transition duration-300 group">
+                    <div class="w-16 h-16 bg-green-900/50 rounded-full flex items-center justify-center mb-6 group-hover:bg-green-600 transition">
+                        <i class="fas fa-globe-americas text-2xl text-green-400 group-hover:text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">El Eco-Consciente</h3>
+                    <p class="text-gray-400 mb-4">Te duele tirar comida. Buscas reducir tu huella de carbono y apoyar el producto local.</p>
+                    <ul class="text-sm space-y-2 text-gray-300">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Reduce el desperdicio alimentario.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Apoya al agricultor de Almería.</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Envases optimizados.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase (Shop) -->
+    <section id="tienda" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-green-600 font-bold uppercase tracking-wider">Catálogo Clean Label</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Elige tu formato</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Mismo producto, diferentes soluciones. Desde la despensa de casa hasta la cocina industrial.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Product 1: Retail 200g -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col h-full">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-6 relative">
+                        <!-- Corrección: Ruta codificada %20 -->
+                        <img src="200g%20(Unidad).jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Doypack+200g'" alt="Doypack 200g Retail" class="max-h-full object-contain drop-shadow-lg">
+                        <div class="absolute top-4 left-4 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">BEST SELLER</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Doypack Retail</h3>
+                            <span class="text-2xl font-bold text-green-700">5,95€</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4 font-mono">Formato 200g (Eqv. a 2kg fresco)</p>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">
+                            Perfecto para el hogar. Envase con cierre zipper resellable de alta barrera para mantener la frescura. Ideal para smoothies, repostería y cremas.
+                        </p>
+                        <button onclick="addToCart('retail-200', 5.95, 'Doypack 200g')" class="w-full bg-gray-900 text-white py-3 rounded-xl font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Food Service 3kg -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col h-full border border-gray-100">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-6 relative">
+                        <!-- Corrección: Ruta codificada %20 -->
+                        <img src="3kg%20(Unidad).jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Bolsa+3kg'" alt="Bolsa 3kg Food Service" class="max-h-full object-contain drop-shadow-lg">
+                        <div class="absolute top-4 right-4 bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">HORECA</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Food Service Pack</h3>
+                            <span class="text-2xl font-bold text-green-700">72,50€</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4 font-mono">Bolsa 3kg (Eqv. a 30kg fresco)</p>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">
+                            Diseñado para restaurantes, colegios y hospitales. Estandariza tus recetas, elimina tiempos de pelado y asegura coste por ración fijo.
+                        </p>
+                        <button onclick="addToCart('horeca-3kg', 72.50, 'Food Service 3kg')" class="w-full bg-white border-2 border-gray-900 text-gray-900 py-3 rounded-xl font-semibold hover:bg-gray-50 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Industrial 5kg -->
+                <div class="product-card bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col h-full border border-gray-100">
+                    <div class="h-64 bg-gray-100 flex items-center justify-center p-6 relative">
+                         <!-- Corrección: Ruta codificada %20 -->
+                        <img src="5kg%20(Unidad).jpg" onerror="this.src='https://via.placeholder.com/300x400?text=Saco+5kg'" alt="Saco 5kg Industrial" class="max-h-full object-contain drop-shadow-lg">
+                        <div class="absolute top-4 right-4 bg-gray-200 text-gray-800 text-xs font-bold px-2 py-1 rounded">INDUSTRIA</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-900">Industrial Bulk</h3>
+                            <span class="text-2xl font-bold text-green-700">115,00€</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4 font-mono">Bolsa 5kg (Eqv. a 50kg fresco)</p>
+                        <p class="text-gray-600 text-sm mb-6 flex-1">
+                            Máxima rentabilidad para la industria alimentaria (salsas, baby food). Formato optimizado para reducir residuos de envase.
+                        </p>
+                        <button onclick="addToCart('ind-5kg', 115.00, 'Industrial 5kg')" class="w-full bg-white border-2 border-gray-900 text-gray-900 py-3 rounded-xl font-semibold hover:bg-gray-50 transition flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> Añadir al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logistics Context -->
+            <div class="mt-20 bg-green-50 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/2">
+                    <!-- Corrección: Ruta codificada %20 -->
+                    <img src="200g%20(Terciario).jpg" onerror="this.src='https://via.placeholder.com/800x600?text=Paletizado'" alt="Logística Paletizada" class="rounded-xl shadow-md w-full">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Logística Inteligente</h3>
+                    <p class="text-gray-700 mb-4">
+                        Nuestras unidades de carga están diseñadas para encajar perfectamente en el palet europeo estándar. 
+                        Ya sea que pidas una caja para tu restaurante o un palet completo para distribución, optimizamos cada centímetro cúbico.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-600 mr-2"></i> Paletizado estable (Euro-palet).</li>
+                        <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-600 mr-2"></i> Cajas de cartón reforzado (Canal doble).</li>
+                        <li class="flex items-center text-sm text-gray-600"><i class="fas fa-check text-green-600 mr-2"></i> Trazabilidad completa GS1-128.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / B2B -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-12">Servicios para Profesionales</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600 text-2xl">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">I+D+i a Medida</h3>
+                    <p class="text-gray-500">Desarrollamos granulometrías específicas para tu línea de producción industrial.</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600 text-2xl">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Amazon FBA Ready</h3>
+                    <p class="text-gray-500">Entregas preparadas con etiquetado y protección para la logística de "última milla".</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600 text-2xl">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Agricultura de Contrato</h3>
+                    <p class="text-gray-500">Asegura tu suministro anual con precios estables, protegiéndote de la volatilidad del fresco.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="col-span-1 md:col-span-2">
+                <span class="brand-font text-2xl font-bold text-white tracking-tight">Zucchi<span class="text-green-500">Powder</span></span>
+                <p class="mt-4 text-gray-400 max-w-sm">
+                    Transformamos el excedente agrícola de Almería en ingredientes de alto valor. Sostenibilidad real, nutrición honesta.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase text-sm tracking-wider text-green-500">Productos</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="#" class="hover:text-white">Retail 200g</a></li>
+                    <li><a href="#" class="hover:text-white">HORECA 3kg</a></li>
+                    <li><a href="#" class="hover:text-white">Industrial 5kg</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 uppercase text-sm tracking-wider text-green-500">Contacto</h4>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li>Almería, España</li>
+                    <li>info@zucchipowder.com</li>
+                    <li>+34 950 00 00 00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; 2024 ZucchiPowder S.L. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 translate-x-full" id="cart-panel">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-6 border-b pb-4">
+                    <h2 class="text-2xl font-bold font-serif text-gray-900">Tu Cesta</h2>
+                    <button onclick="toggleCart()" class="text-gray-500 hover:text-red-500 transition">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div id="cart-items" class="flex-1 overflow-y-auto space-y-4">
+                    <!-- Cart items will be injected here -->
+                    <div class="text-center text-gray-500 mt-10">Tu cesta está vacía.</div>
+                </div>
+
+                <div class="border-t pt-6 mt-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gray-600">Subtotal</span>
+                        <span id="cart-total" class="text-xl font-bold text-gray-900">0.00€</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-4 text-center">Gastos de envío calculados en el siguiente paso.</p>
+                    <button class="w-full bg-green-700 text-white py-4 rounded-xl font-bold hover:bg-green-800 transition shadow-lg shadow-green-700/20">
+                        Tramitar Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-[70] flex items-center gap-4">
+        <div class="bg-green-500 rounded-full p-1"><i class="fas fa-check text-xs"></i></div>
+        <div>
+            <h4 class="font-bold text-sm">Producto añadido</h4>
+            <p class="text-xs text-gray-300">Tu cesta ha sido actualizada.</p>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let cart = [];
+        let isCartOpen = false;
+
+        // Functions
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            const panel = document.getElementById('cart-panel');
+            
+            isCartOpen = !isCartOpen;
+            
+            if (isCartOpen) {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    panel.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                panel.classList.add('translate-x-full');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function addToCart(id, price, name) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, price, name, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showToast();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const countEl = document.getElementById('cart-count');
+            
+            // Update Badge
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            countEl.innerText = totalCount;
+            countEl.classList.toggle('hidden', totalCount === 0);
+
+            // Update Total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            totalEl.innerText = total.toFixed(2) + '€';
+
+            // Render Items
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<div class="text-center text-gray-500 mt-10 flex flex-col items-center"><i class="fas fa-shopping-basket text-4xl mb-4 text-gray-300"></i><p>Tu cesta está vacía.</p></div>';
+            } else {
+                itemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+                        <div>
+                            <h4 class="font-bold text-sm text-gray-900">${item.name}</h4>
+                            <p class="text-xs text-gray-500">${item.price.toFixed(2)}€ / ud</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex items-center bg-white border rounded-md">
+                                <button onclick="updateQuantity('${item.id}', -1)" class="px-2 py-1 text-gray-600 hover:text-red-500">-</button>
+                                <span class="px-2 text-sm font-medium">${item.quantity}</span>
+                                <button onclick="updateQuantity('${item.id}', 1)" class="px-2 py-1 text-gray-600 hover:text-green-600">+</button>
+                            </div>
+                            <button onclick="removeFromCart('${item.id}')" class="text-gray-400 hover:text-red-500 ml-2">
+                                <i class="fas fa-trash-alt text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
